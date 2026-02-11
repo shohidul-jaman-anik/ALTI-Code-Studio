@@ -11,7 +11,10 @@ import httpStatus from 'http-status';
 import OpenAI from 'openai';
 import path from 'path';
 import { promisify } from 'util';
-import ApiError from '../errors/ApiError.js';
+import ApiError from '../../../errors/ApiError.js';
+import { AIAgentModel } from './AIAgent.model.js';
+import { AIConversationModel } from './AIConversation.model.js';
+import { AIToolCallModel } from './AIToolCall.model.js';
 
 const execAsync = promisify(exec);
 
@@ -400,7 +403,10 @@ export const createConversation = async ({
   });
 
   if (!agent) {
-    throw new ApiError(httpStatus.NOT_FOUND, 'Agent not found');
+    throw new ApiError(
+      httpStatus.NOT_FOUND,
+      `Agent not found for agentId: ${agentId}, workspaceId: ${workspaceId}`,
+    );
   }
 
   // Check workspace has active subscription

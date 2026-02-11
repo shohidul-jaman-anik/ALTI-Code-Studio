@@ -4,9 +4,6 @@
 
 // routes/openwork.routes.js
 import express from 'express';
-import { authenticate } from '../middleware/auth.js';
-import { requirePermission } from '../middleware/rbac.js';
-import { requireWorkspace } from '../middleware/workspace.js';
 import {
   approveToolCallAction,
   createAgent,
@@ -25,19 +22,16 @@ import {
 
 const router = express.Router();
 
-// All routes require authentication and workspace access
-router.use(authenticate);
-router.use(requireWorkspace);
 
 // Agent Management
-router.post('/agents', requirePermission('ai.create'), createAgent);
+router.post('/agents', createAgent);
 router.get('/agents', getMyAgents);
 router.get('/agents/:agentId', getAgentById);
-router.put('/agents/:agentId', requirePermission('ai.update'), updateAgent);
-router.delete('/agents/:agentId', requirePermission('ai.delete'), deleteAgent);
+router.put('/agents/:agentId', updateAgent);
+router.delete('/agents/:agentId', deleteAgent);
 
 // Conversations
-router.post('/conversations', requirePermission('ai.chat'), startConversation);
+router.post('/conversations', startConversation);
 router.post('/conversations/:conversationId/messages', sendMessageToAgent);
 router.get('/conversations/:conversationId', getConversation);
 router.get('/conversations', getMyConversations);

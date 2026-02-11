@@ -9,15 +9,16 @@ import { dyadAiRoutes } from '../modules/dyad/dyad.route.js';
 import { geminiAiRoutes } from '../modules/gemini/gemini.route.js';
 import { geminiCliRoutes } from '../modules/geminiCli/geminiCli.route.js';
 // import { languageConvAgentRoutes } from '../modules/languageConversion/languageConversion.router.js';
+import { apiTestingAgentRoutes } from '../modules/apiTestingAgent/apiTesting.Agent.route.js';
 import { languageConversionAgentRoutes } from '../modules/languageConversionAgent/language.conversion.agent.route.js';
 import { llamaindexRoutes } from '../modules/llamaindex/llamaindex.route.js';
 import { openAiRoutes } from '../modules/openAiAgent/openAiAgent.router.js';
 import { openSWERoutes } from '../modules/openSWE/openswe.route.js';
+import { openworkRoutes } from '../modules/openwork/openwork.routes.js';
 import { parsrRoutes } from '../modules/parsr/parsr.route.js';
 import { subscriptionRoutes } from '../modules/payment/payment.route.js';
 import { refactoringAgentRoutes } from '../modules/refactoringAgent/refactoring.Agent.route.js';
 import { reviewQAAgentRoutes } from '../modules/reviewQAAgent/review.qa.agent.route.js';
-import { openworkRoutes } from '../modules/openwork/openwork.routes.js';
 
 const router = express.Router();
 
@@ -97,6 +98,14 @@ const moduleRoutes = [
   {
     path: '/openwork',
     route: openworkRoutes,
+  },
+  {
+    path: '/api-testing-agent',
+    route: apiTestingAgentRoutes,
+  },
+  {
+    path: '/security-audit-agent',
+    route: securityAgentRoutes,
   },
 ];
 
